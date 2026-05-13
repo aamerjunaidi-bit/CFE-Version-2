@@ -344,7 +344,7 @@ body{font-family:var(--f);background:var(--bg);color:var(--txt);font-size:15px;d
 <div id="pg-home" class="fade-in">
   <div class="dash-hero">
     <h2>Junaidi's CFE Study Hub</h2>
-    <p>2023 Workbook · 1,407 MCQs · 844 Flashcards</p>
+    
   </div>
   <div class="dash-grid">
     <div class="dc" onclick="go('mcq')"><div class="dci">📝</div><h3>MCQ Practice</h3><div class="dcm">1,407 Qs · 4 domains</div></div>
@@ -356,10 +356,6 @@ body{font-family:var(--f);background:var(--bg);color:var(--txt);font-size:15px;d
     <button onclick="doLogout()" style="background:none;border:1.5px solid var(--bdr);border-radius:8px;padding:7px 16px;font-size:12px;color:var(--txt3);cursor:pointer;font-family:var(--f);">🚪 Sign Out</button>
     <button id="admin-btn" onclick="openAdmin()" style="display:none;background:var(--navy);color:#fff;border:none;border-radius:8px;padding:7px 16px;font-size:12px;font-weight:700;cursor:pointer;font-family:var(--f);">🔐 Admin</button>
   </div>
-  <div style="display:flex;align-items:center;justify-content:center;gap:5px;margin-bottom:6px;font-size:11px;color:var(--txt3);">
-    <span class="sync-dot" id="sync-dot"></span><span id="sync-lbl">Synced with cloud</span>
-  </div>
-  <div style="text-align:center;font-size:12px;color:var(--txt3);">📲 Install: tap Share → Add to Home Screen</div>
 </div>
 
 <!-- MCQ -->
@@ -407,7 +403,7 @@ body{font-family:var(--f);background:var(--bg);color:var(--txt);font-size:15px;d
 <!-- FLASHCARDS -->
 <div id="pg-flash" style="display:none;" class="fade-in">
   <div class="top-nav"><button class="tn-back" onclick="go('home')">← Back</button><span class="tn-title">🃏 Flashcards</span><button class="tn-home" onclick="go('home')">🏠</button></div>
-  <div class="ph"><p>844 cards · tap to flip · track progress</p></div>
+  <div class="ph"><p>Tap to Flip</p></div>
   <div class="pill-row"><button class="pill on" data-fd="Financial Transactions and Fraud Schemes" onclick="sFcD(this)">💰 Financial</button><button class="pill" data-fd="Law" onclick="sFcD(this)">⚖️ Law</button><button class="pill" data-fd="Investigation" onclick="sFcD(this)">🔍 Investigation</button><button class="pill" data-fd="Fraud Prevention and Deterrence" onclick="sFcD(this)">🛡️ Prevention</button></div>
   <select class="fc-topic-sel" id="fc-ts" onchange="sFcT(this.value)"><option value="all">— All Topics —</option></select>
   <div class="fc-sum"><div class="fcs-i"><span class="fcs-n" id="fcs-t">0</span><span class="fcs-l">Total</span></div><div class="fcs-i"><span class="fcs-n" style="color:var(--grn)" id="fcs-d">0</span><span class="fcs-l">✓ Got It</span></div><div class="fcs-i"><span class="fcs-n" style="color:var(--red)" id="fcs-r">0</span><span class="fcs-l">↺ Retry</span></div><div class="fcs-i"><span class="fcs-n" style="color:var(--txt3)" id="fcs-u">0</span><span class="fcs-l">Unseen</span></div></div>
@@ -601,7 +597,6 @@ async function afterLogin(){
   const res=await api('/load',{username:CFE_USER.username,password:CFE_USER.password});
   hideLoading();
   if(res.ok&&res.data){
-    // load into localStorage (app reads from there)
     if(res.data.sessions&&res.data.sessions.length) localStorage.setItem('cfe_sess',JSON.stringify(res.data.sessions));
     if(res.data.flashcards&&Object.keys(res.data.flashcards).length) localStorage.setItem('cfe_fcst',JSON.stringify(res.data.flashcards));
     if(res.data.topics&&res.data.topics.length) localStorage.setItem('cfe_done_topics',JSON.stringify(res.data.topics));
@@ -683,7 +678,6 @@ async function loadAdminData(){
     api('/admin/users',creds),
     api('/admin/codes/list',creds),
   ]);
-  // Users
   if(uRes.ok){
     const html=uRes.users.map(u=>`
       <div class="admin-user-row">
@@ -693,7 +687,6 @@ async function loadAdminData(){
       </div>`).join('');
     document.getElementById('admin-users-list').innerHTML=html||'<div style="color:var(--txt3);font-size:13px;">No users found.</div>';
   }
-  // Codes
   if(cRes.ok){
     const html=cRes.codes.map(c=>`
       <div class="admin-code-row">
@@ -731,6 +724,7 @@ async function adminDeleteCode(code){
 // ── VIDEO MAP ──
 const R2_BASE='https://pub-4276b5af73734909a2c93dfc10d424ad.r2.dev';
 const VIDEO_MAP={
+  // Investigation
   'Interview Theory and Application': R2_BASE+'/Investigation%20-%20Videos/1.%20CFE_Interview_Techniques.mp4',
   'Data Analysis and Reporting Tools': R2_BASE+'/Investigation%20-%20Videos/2.%20The_Digital_Detective.mp4',
   'Tracing Illicit Transactions': R2_BASE+'/Investigation%20-%20Videos/3.%20Tracing_Illicit_Transactions.mp4',
@@ -740,6 +734,7 @@ const VIDEO_MAP={
   'Sources of Information': R2_BASE+'/Investigation%20-%20Videos/7.%20Sources_of_Information.mp4',
   'Covert Operations': R2_BASE+'/Investigation%20-%20Videos/8.%20The_Spy_s_Playbook.mp4',
   'Collecting Evidence': R2_BASE+'/Investigation%20-%20Videos/9.%20Lifecycle_of_Evidence.mp4',
+  // Fraud Prevention and Deterrence
   'Understanding Criminal Behavior': R2_BASE+'/Fraud%20Deterrence%20-%20Video/1.%20Psychology_of_Fraud.mp4',
   'White-Collar Crime': R2_BASE+'/Fraud%20Deterrence%20-%20Video/2.%20Unpacking_White-Collar_Crime.mp4',
   'Corporate Governance': R2_BASE+'/Fraud%20Deterrence%20-%20Video/3.%20Corporate_Governance.mp4',
@@ -748,7 +743,19 @@ const VIDEO_MAP={
   'Fraud Risk Assessment': R2_BASE+'/Fraud%20Deterrence%20-%20Video/6.%20Strategic_Fraud_Defense.mp4',
   'Fraud Risk Management': R2_BASE+'/Fraud%20Deterrence%20-%20Video/7.%20Fortress_Against_Fraud.mp4',
   'Fraud Prevention Programs': R2_BASE+'/Fraud%20Deterrence%20-%20Video/8.%20Fraud-Proof_Fortress.mp4',
-  'Ethics for Fraud Examiners': R2_BASE+'/Fraud%20Deterrence%20-%20Video/9.%20Ethics_for_Fraud_Examiners.mp4'
+  'Ethics for Fraud Examiners': R2_BASE+'/Fraud%20Deterrence%20-%20Video/9.%20Ethics_for_Fraud_Examiners.mp4',
+  // Law
+  'Overview of the Legal System': R2_BASE+'/Law%20-%20Video/1.%20Global_Legal_Overview.mp4',
+  'Individual Rights During Examinations': R2_BASE+'/Law%20-%20Video/2.%20Rules_of_Engagement.mp4',
+  'Criminal Prosecutions': R2_BASE+'/Law%20-%20Video/3.%20Criminal_Prosecutions.mp4',
+  'Basic Principles of Evidence': R2_BASE+'/Law%20-%20Video/4.%20Principles_of_Evidence.mp4',
+  'The Law Related to Fraud': R2_BASE+'/Law%20-%20Video/5.%20The_Anatomy_of_Fraud.mp4',
+  'Testifying': R2_BASE+'/Law%20-%20Video/6.%20Expert_s_Playbook.mp4',
+  'Civil Actions': R2_BASE+'/Law%20-%20Video/7.%20Navigating_Civil_Actions.mp4',
+  'Securities Fraud': R2_BASE+'/Law%20-%20Video/8.%20Securities_Fraud__The_Rules.mp4',
+  'Money Laundering': R2_BASE+'/Law%20-%20Video/9.%20The_Lifecycle_of_Dirty_Money.mp4',
+  'Bankruptcy (Insolvency) Fraud': R2_BASE+'/Law%20-%20Video/10.%20Bankruptcy_Fraud.mp4',
+  'Tax Fraud': R2_BASE+'/Law%20-%20Video/11.%20Tax_Fraud__Strategy_vs_Crime.mp4'
 };
 
 function renderTopicVideo(topic){
@@ -796,7 +803,6 @@ function initApp(){
     const done=getCompletedTopics();
     updStudyProgress(reviewTopics,done);
   })();
-  // refresh cloud data silently in background
   if(CFE_USER){
     api('/load',{username:CFE_USER.username,password:CFE_USER.password}).then(res=>{
       if(res.ok&&res.data){
@@ -833,7 +839,6 @@ function selMD(b){
   document.getElementById('mcq-err').style.display='none';
   qTopic='all';popQTopics();
 }
-// keep togMD as alias so nothing breaks
 function togMD(b){selMD(b);}
 
 let qCnt=20,qMode='rnd',qSeen='all',qExp='instant',qTimerSec=0;
@@ -1396,13 +1401,6 @@ window.pauseNavQ=function(dir){
     btn.innerHTML='<span class="ol">'+lbl+'</span><span>'+val+'</span>';opts.appendChild(btn);
   });
 };
-
-// ── FIRST TIME SETUP: create admin account if not exists ──
-// This runs once silently on first load to register junaidi
-(async function(){
-  if(CFE_USER)return; // already logged in
-  // try to auto-create admin if first time
-})();
 
 // Init
 if(CFE_USER){initApp();}
